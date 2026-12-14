@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Added
 - **`auvik_raw_request` tool** — a generic escape hatch (parity with `autotask_raw_request`) for any Auvik endpoint or query param the typed tools don't expose. Takes `method` (GET/POST), `path`, optional `query` (exact Auvik param names, including brackets) and `body`, and returns the unmodified JSON:API response. Backed by the new `AuvikClient.request()` in `@wyre-technology/node-auvik` 1.3.0, so it reuses the SDK's auth, region resolution, retry/backoff and error mapping.
 - **`auvik_alerts_list` now scopes by detected time, sorts, and paginates by cursor.** New optional params: `filter_detectedTimeAfter` / `filter_detectedTimeBefore` (ISO 8601 → `filter[detectedTimeAfter]` / `filter[detectedTimeBefore]`) to reach recent alerts without walking the full history; `sort` (best-effort passthrough); and `pageAfter` plus a returned `nextPageAfter` cursor for forward pagination.
