@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docker image now runs on Node.js 26 (`node:26-alpine`); Node.js 22 is the minimum.** Node.js 20 reached end of life on 2026-04-30. This releases the Node 26 base image bump merged in #78.
 - **Bumped `@wyre-technology/node-auvik` to `^1.3.0`** for the public `AuvikClient.request()` passthrough that backs the new `auvik_raw_request` tool.
 - **Bumped `@wyre-technology/node-auvik` to `^1.2.4`** and moved the billing-date and statistics-`thruTime` wire-format knowledge into the SDK (where it belongs), so the adapter no longer hand-maps it. `auvik_billing_device_usage` now works: it takes a required `deviceId` and calls the SDK's `getUsageDevice` against Auvik's per-device route `/billing/usage/device/{id}` (the SDK previously hit the non-existent `/billing/usage/device`).
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
 
 ### Fixed
 - **The HTTP transport no longer exits on a malformed request (WYREAI-741).** The request
